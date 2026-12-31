@@ -7,7 +7,7 @@
 <li> Corrected a bug in ambiguity code assignment where the roles of C and G were switched
 <li> Corrected a bug in the SNP model when ambiguity codes were included in the data 
 </ul>
-Thank you to Herman Mays for noting these errors.<br>
+Thank you to Herman Mays for noting these errors.<br><br>
 
 <ul><li>Known bugs:<br>
 <ul>
