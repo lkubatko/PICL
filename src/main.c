@@ -701,7 +701,7 @@ int main(int argc, char *argv[]) {
   printf("\n\n----------------------------------------------------------------------------\n");
   printf("\t PICL: Phylogenetic Inference with Composite Likelihood \n");
   printf("\t\t\t     Version 1.3  \n");
-  printf("\t\t\t   November 3, 2026 \n");
+  printf("\t\t\t  December 31, 2026 \n");
   printf("----------------------------------------------------------------------------\n\n");
 
   /*******************************************/
