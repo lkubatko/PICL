@@ -48,6 +48,10 @@ struct CLquart {
   double *t2;
   double *t3;
 };
+/* site patterns are ordered in spprobs as:
+   0=xxxx, 1=xxxy, 2=xxyx, 3=xyxx, 4=yxxx, 5=xyxy, 6=yxxy, 7=xxyy,
+   8=xyxz, 9=xyzx, 10=yxxz, 11=yxzx, 12=xxyz, 13=yzxx, 14=xyzw
+   NOTE: this is not the same numbering as q[] in the likelihood functions */
 
 typedef struct CLquart CLq;
 

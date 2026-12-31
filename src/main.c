@@ -700,8 +700,8 @@ int main(int argc, char *argv[]) {
   // print opening message
   printf("\n\n----------------------------------------------------------------------------\n");
   printf("\t PICL: Phylogenetic Inference with Composite Likelihood \n");
-  printf("\t\t\t     Version 1.2  \n");
-  printf("\t\t\t   October 17, 2026 \n");
+  printf("\t\t\t     Version 1.3  \n");
+  printf("\t\t\t   November 3, 2026 \n");
   printf("----------------------------------------------------------------------------\n\n");
 
   /*******************************************/

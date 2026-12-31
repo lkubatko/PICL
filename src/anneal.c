@@ -305,7 +305,7 @@ void anneal_msnp() {
   printf(" second annealing is complete.\n");
 
   /* Step 5: branch length optimization of estimated tree */
-  bl_uphill_ratevar();
+  bl_uphill_msnp();
   for (i=0; i<2*ntaxa+1; i++) TimeVec_temp[i] = TimeVec[i]; 
 
   printf("   Final optimization is complete. \n   The total number of iterations used for simulated annealing was %d.\n\n",counteri);

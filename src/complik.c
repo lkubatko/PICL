@@ -207,26 +207,27 @@ void sort4(int arr[]) {
 
 // Returns weights for a base code (0-3 = unambiguous, 4+ = ambiguous)
 // Code below modified from Claude, 5/16/26
+// Error in ambiguity assignments corrected 12/30/26
 
 BaseWeights get_base_weights(int base_code) {
     BaseWeights bw = {{0.0, 0.0, 0.0, 0.0}};
     switch (base_code) {
         // Unambiguous
         case 0: bw.weight[0] = 1.0; break;  // A
-        case 1: bw.weight[1] = 1.0; break;  // C
-        case 2: bw.weight[2] = 1.0; break;  // G
+        case 1: bw.weight[1] = 1.0; break;  // G
+        case 2: bw.weight[2] = 1.0; break;  // C
         case 3: bw.weight[3] = 1.0; break;  // T
         // 2-fold ambiguities
-        case 6:  bw.weight[0]=bw.weight[2]=0.5; break;  // R = A/G
-        case 9:  bw.weight[1]=bw.weight[3]=0.5; break;  // Y = C/T
-        case 5:  bw.weight[0]=bw.weight[1]=0.5; break;  // M = A/C
-        case 10:  bw.weight[2]=bw.weight[3]=0.5; break; // K = G/T
+        case 6:  bw.weight[0]=bw.weight[1]=0.5; break;  // R = A/G
+        case 9:  bw.weight[2]=bw.weight[3]=0.5; break;  // Y = C/T
+        case 5:  bw.weight[0]=bw.weight[2]=0.5; break;  // M = A/C
+        case 10:  bw.weight[1]=bw.weight[3]=0.5; break; // K = G/T
         case 7:  bw.weight[0]=bw.weight[3]=0.5; break;  // W = A/T
         case 8:  bw.weight[1]=bw.weight[2]=0.5; break;  // S = C/G
         // 3-fold ambiguities
         case 14: bw.weight[0]=bw.weight[1]=bw.weight[2]=1.0/3.0; break;  // V = A/C/G
-        case 13: bw.weight[0]=bw.weight[1]=bw.weight[3]=1.0/3.0; break;  // H = A/C/T
-        case 12: bw.weight[0]=bw.weight[2]=bw.weight[3]=1.0/3.0; break;  // D = A/G/T
+        case 13: bw.weight[0]=bw.weight[2]=bw.weight[3]=1.0/3.0; break;  // H = A/C/T
+        case 12: bw.weight[0]=bw.weight[1]=bw.weight[3]=1.0/3.0; break;  // D = A/G/T
         case 11: bw.weight[1]=bw.weight[2]=bw.weight[3]=1.0/3.0; break;  // B = C/G/T
         // 4-fold ambiguity
         case 15: bw.weight[0]=bw.weight[1]=bw.weight[2]=bw.weight[3]=0.25; break;  // N
@@ -923,7 +924,7 @@ int GetQuartetTree(int tax1, int tax2, int tax3, int tax4, int OrderedVec[5]) {
 /*** for which a particular quartet has no gap are included. ***/
 
 /*** The speed-up below was suggested by Claude (8/26) and   ***/
-/*** its logical has been verified. It has been tested       ***/
+/*** its logic has been verified. It has been tested         ***/
 /*** extensively against the previous implementation         ***/ 
 /* ---------------------------------------------------------------------
  * Quartet site-pattern cache.
@@ -1131,7 +1132,8 @@ void CountQuartetSitePatterns(int tax1, int tax2, int tax3, int tax4, double pve
 
 double SymmetricQuartetLikelihood(int nn){
 
-  int i, sump=0;
+  int i;
+  long long int sump=0;
   double m = 4.0/3.0, t=2.0*theta; // t is 2*theta   
   double sbeta[10][1];
   double q[12],check_qsum, prsum;
@@ -1205,7 +1207,8 @@ StoreQuarts[nn]->spprobs[11]/nsite,q[8],
 
 double AsymmetricQuartetLikelihood(int nn){                            
 
-  int i, sump=0;
+  int i;
+  long long int sump=0;
   double m = 4.0/3.0, t=2.0*theta; // t is 2*theta
   double abeta[11][1];
   double q[12],check_qsum, prsum;
@@ -1930,8 +1933,8 @@ void GetCompLikDerivatives(int optnode, double *ders) {
 
 double SymmetricQuartetLikelihood_msnp(int nn){
 
-  int i, sump=0;
-  int datasum, count_noambigs;
+  int i, count_noambigs;
+  double sump=0, datasum;
   double m = 4.0/3.0, t=2.0*theta; // t is 2*theta
   double sbeta[10][1];
   double q[12], check_qsum, prsum;
@@ -1990,8 +1993,8 @@ double SymmetricQuartetLikelihood_msnp(int nn){
 
 double AsymmetricQuartetLikelihood_msnp(int nn){
 
-  int i, sump=0;
-  int datasum, count_noambigs;
+  int i, count_noambigs;
+  double sump=0, datasum;
   double m = 4.0/3.0, t=2.0*theta; // t is 2*theta
   double abeta[12][1];
   double q[12], check_qsum, prsum;
